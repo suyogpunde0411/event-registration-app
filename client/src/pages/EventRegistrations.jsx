@@ -56,8 +56,8 @@ const EventRegistrations = ({ user }) => {
             <tbody>
               {registrations.map((reg) => (
                 <tr key={reg._id}>
-                  <td>{reg.name}</td>
-                  <td>{reg.email}</td>
+                  <td>{reg.name || (reg.customer && reg.customer.name) || 'N/A'}</td>
+                  <td>{reg.email || (reg.customer && reg.customer.email) || 'N/A'}</td>
                   <td>{new Date(reg.createdAt).toLocaleDateString()}</td>
                 </tr>
               ))}
